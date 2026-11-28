@@ -2,6 +2,7 @@
 
 > Module **Génie Logiciel — Paradigmes de programmation** · TP de conception et réalisation
 > Réalisé par **BOUTBEL Wail Abdennour** et **BOUROUGA Khaled Abdelkarim** (Groupe GL1)
+> Dépôt : https://github.com/ime30/BankServices
 > Simulateur pédagogique utilisant **exclusivement des données fictives**.
 
 BankServices permet de gérer des clients, leurs comptes bancaires (courants et épargne) et les opérations
@@ -61,7 +62,7 @@ messages d'erreur compréhensibles.
 
 ### Windows (PowerShell)
 ```powershell
-git clone https://github.com/<utilisateur>/BankServices.git
+git clone https://github.com/ime30/BankServices.git
 cd BankServices
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -73,7 +74,7 @@ python run.py
 
 ### Linux / macOS
 ```bash
-git clone https://github.com/<utilisateur>/BankServices.git
+git clone https://github.com/ime30/BankServices.git
 cd BankServices
 python3 -m venv .venv
 source .venv/bin/activate
