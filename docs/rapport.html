@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!-- Source du rapport. Pour régénérer le PDF : voir README (section « Rapport »). -->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport BankServices — Paradigmes de programmation</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 9.6pt; line-height: 1.42; color: #111827; margin: 0; }
+  h1, h2, h3 { color: #0b1533; margin: 0; }
+  h2 { font-size: 13.5pt; margin: 12px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #1d4ed8; break-after: avoid; }
+  h3 { font-size: 10.6pt; margin: 9px 0 4px; color: #1d4ed8; break-after: avoid; }
+  p { margin: 0 0 6px; text-align: justify; }
+  ul, ol { margin: 0 0 6px; padding-left: 18px; }
+  li { margin-bottom: 2px; }
+  code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f1f4fa; padding: 0 3px; border-radius: 3px; color: #5b21b6; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 8.7pt; break-inside: auto; }
+  th { background: #0b1533; color: #fff; text-align: left; padding: 4px 6px; font-weight: 600; }
+  td { border-bottom: 1px solid #e3e7ef; padding: 3.5px 6px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tr:nth-child(even) td { background: #f8f9fc; }
+  .page { break-after: page; }
+  .couverture { height: 262mm; display: flex; flex-direction: column; }
+  .bandeau { background: linear-gradient(135deg, #0b1533, #1d4ed8); color: #fff; padding: 26px 30px; border-radius: 10px; }
+  .bandeau small { opacity: .8; letter-spacing: 1.5px; text-transform: uppercase; font-size: 8.5pt; }
+  .bandeau h1 { color: #fff; font-size: 24pt; margin-top: 8px; line-height: 1.15; }
+  .bandeau p { color: #dbe4ff; font-size: 11pt; margin-top: 8px; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; margin-top: 26px; font-size: 10.5pt; }
+  .meta div { border-bottom: 1px solid #e3e7ef; padding-bottom: 6px; }
+  .meta b { display: block; color: #6b7280; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .8px; font-weight: 600; }
+  .apercu-couv { margin-top: 24px; border: 1px solid #e3e7ef; border-radius: 10px; overflow: hidden; }
+  .apercu-couv img { width: 100%; display: block; }
+  .sommaire { margin-top: auto; columns: 2; font-size: 9.5pt; color: #374151; }
+  .figure { text-align: center; margin: 6px 0 8px; break-inside: avoid; }
+  .figure img { max-width: 100%; border: 1px solid #e3e7ef; border-radius: 6px; }
+  .figure figcaption, .legende { font-size: 8.3pt; color: #6b7280; margin-top: 3px; text-align: center; }
+  .captures { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .captures figure { margin: 0; break-inside: avoid; }
+  .captures img { width: 100%; border: 1px solid #e3e7ef; border-radius: 5px; display: block; }
+  .encadre { background: #eef3ff; border-left: 3px solid #1d4ed8; padding: 6px 10px; margin: 6px 0 8px; border-radius: 0 6px 6px 0; }
+  .question { background: #f8f9fc; border: 1px solid #e3e7ef; border-radius: 6px; padding: 6px 10px; margin: 0 0 7px; break-inside: avoid; }
+  .question b.q { color: #1d4ed8; display: block; margin-bottom: 2px; }
+  .deux-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .flux { font-family: Consolas, monospace; font-size: 8.3pt; background: #0b1533; color: #dbe4ff; padding: 7px 10px; border-radius: 6px; margin: 4px 0 8px; line-height: 1.55; }
+  .ok { color: #047857; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- =================================================================== COUVERTURE -->
+<section class="page couverture">
+  <div class="bandeau">
+    <small>Module Génie Logiciel — Paradigmes de programmation</small>
+    <h1>Conception et réalisation d'une application Web de gestion des services bancaires</h1>
+    <p><b>BankServices</b> — simulateur pédagogique illustrant la coexistence des paradigmes impératif, procédural, orienté objet, fonctionnel, déclaratif et événementiel.</p>
+  </div>
+  <div class="meta">
+    <div><b>Étudiant 1</b>BOUTBEL Wail Abdennour — Groupe GL1</div>
+    <div><b>Étudiant 2</b>BOUROUGA Khaled Abdelkarim — Groupe GL1</div>
+    <div><b>Module</b>Génie Logiciel — Paradigmes de programmation</div>
+    <div><b>Dépôt GitHub</b>Lien transmis avec le rapport (README du dépôt)</div>
+    <div><b>Date de remise</b>28/11/2026</div>
+  </div>
+  <div class="apercu-couv"><img src="captures/01-tableau-de-bord.png" alt="Tableau de bord"></div>
+  <div class="sommaire">
+    <p><b>Sommaire</b></p>
+    1. Présentation de l'application<br>2. Choix techniques et architecture<br>3. Diagramme de classes<br>
+    4. Application des paradigmes (tableau)<br>5. Règles fonctionnelles et tests<br>6. Captures d'écran<br>
+    7. Analyse comparative des paradigmes<br>8. Réponses aux questions des parties B à F<br>9. Questions de synthèse<br>10. Conclusion
+  </div>
+</section>
+
+<!-- =================================================================== 1. PRÉSENTATION -->
+<h2>1. Présentation de l'application</h2>
+<p>Une banque souhaite gérer ses clients, leurs comptes et les opérations courantes au moyen d'une application Web simple et interactive. <b>BankServices</b> répond à ce besoin et sert de support pour montrer que <b>plusieurs paradigmes de programmation peuvent coexister</b> dans une même application, chacun étant utilisé là où il est le plus pertinent. Toutes les données sont <b>fictives</b> (8 clients, 12 comptes, environ 140 opérations sur six mois, générés par <code>backend/seed.py</code> à partir de <code>data/donnees_fictives.json</code>).</p>
+<table>
+  <tr><th style="width:24%">Module</th><th>Fonctionnalités réalisées</th></tr>
+  <tr><td><b>1 — Gestion des clients</b></td><td>Ajouter, modifier, consulter la fiche (infos, comptes, dernières opérations), rechercher en direct (nom, email, téléphone, n° de compte), lister.</td></tr>
+  <tr><td><b>2 — Comptes bancaires</b></td><td>Créer un compte courant ou épargne (dépôt initial, découvert, taux, plafond), l'associer à un client, consulter solde et informations, distinguer les deux types (filtre, badges, cartes de couleurs différentes).</td></tr>
+  <tr><td><b>3 — Opérations</b></td><td>Dépôt, retrait, virement entre deux comptes ; vérification de la disponibilité du solde (aperçu en direct du solde après opération) ; enregistrement de chaque opération validée dans l'historique.</td></tr>
+  <tr><td><b>4 — Consultation et statistiques</b></td><td>Opérations d'un compte, filtres par type et par date, totaux des dépôts et retraits, tableaux et graphiques (histogramme mensuel, anneau, courbe d'évolution du solde), frais bancaires simulés, export CSV.</td></tr>
+</table>
+
+<!-- =================================================================== 2. CHOIX TECHNIQUES -->
+<h2>2. Choix techniques et architecture</h2>
+<div class="deux-col">
+<div>
+<table>
+  <tr><th>Composant</th><th>Technologie retenue</th></tr>
+  <tr><td>Interface Web</td><td>HTML5, CSS3, JavaScript (modules ES, sans framework)</td></tr>
+  <tr><td>Backend</td><td>Python 3.12 + FastAPI (API REST), Uvicorn</td></tr>
+  <tr><td>Base de données</td><td>SQLite (fichier <code>data/bankservices.db</code>)</td></tr>
+  <tr><td>Tests</td><td>Pytest (52 tests) + <code>node --test</code> (8 tests JS)</td></tr>
+  <tr><td>Versionnement</td><td>Git / GitHub</td></tr>
+</table>
+</div>
+<div>
+<p><b>Pourquoi ces choix ?</b> Python est multi-paradigme : on y écrit naturellement du code impératif, procédural, objet et fonctionnel (<code>filter</code>, <code>map</code>, <code>functools.reduce</code>). SQL est le langage déclaratif de référence. JavaScript dans le navigateur est par nature <b>événementiel</b>. Aucune bibliothèque graphique externe : les graphiques sont dessinés en SVG, l'application fonctionne donc hors connexion.</p>
+</div>
+</div>
+<p><b>Architecture en couches.</b> L'interface (<code>frontend/</code>) appelle l'API REST (<code>backend/api/main.py</code>), qui s'appuie sur la façade objet <code>Banque</code> (<code>backend/poo/</code>), elle-même utilisant les fonctions procédurales et impératives (<code>backend/paradigmes/</code>) et le dépôt SQL (<code>backend/donnees/</code>). Le parcours d'un retrait traverse ainsi tous les paradigmes :</p>
+<div class="flux">[événementiel] submit du formulaire → fetch POST /api/operations/retrait<br>
+[déclaratif]&nbsp;&nbsp;route @app.post + schéma Pydantic → Banque.retirer()<br>
+[objet]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compte.retirer() → compte.regle_retrait() (polymorphe : CompteCourant / CompteEpargne)<br>
+[procédural]&nbsp;&nbsp;effectuerRetrait(solde, montant, decouvert) → verifierMontant()<br>
+[impératif]&nbsp;&nbsp;&nbsp;traiter_retrait_imperatif() : variables, if/else → accepte / refuse<br>
+[déclaratif]&nbsp;&nbsp;BEGIN IMMEDIATE; UPDATE comptes...; INSERT INTO operations...; COMMIT<br>
+[événementiel] bus.emit('operation:reussie') → notification + actualisation du solde et du journal</div>
+<p><b>Précision monétaire.</b> Les montants sont manipulés en <code>decimal.Decimal</code> côté Python et stockés en <b>centimes entiers</b> en base ; côté JavaScript ils sont convertis en centimes entiers avant toute addition. On évite ainsi l'erreur classique <code>0.1 + 0.2 ≠ 0.3</code> des nombres flottants (testé : dix dépôts de 0,10 DA donnent exactement +1,00 DA). <b>Atomicité.</b> Le virement s'exécute dans une transaction SQL unique (<code>DepotSQL.transaction()</code>) : si le crédit échoue, le débit est annulé par <code>ROLLBACK</code>.</p>
+
+<!-- =================================================================== 3. DIAGRAMME -->
+<h2>3. Diagramme de classes</h2>
+<figure class="figure"><img src="diagramme_classes.png" alt="Diagramme de classes" style="width:100%"><figcaption>Figure 1 — Diagramme de classes UML (source : <code>docs/diagramme_classes.svg</code>, généré par <code>docs/generer_diagramme.py</code>).</figcaption></figure>
+<p><code>CompteBancaire</code> est abstraite : son solde est un attribut privé (<code>__solde</code>) accessible en lecture seule et modifié uniquement par <code>deposer()</code>, <code>retirer()</code> et <code>crediter_virement()</code> (encapsulation). <code>CompteCourant</code> et <code>CompteEpargne</code> en héritent et redéfinissent <code>regle_retrait()</code> : découvert autorisé pour le premier, interdiction du solde négatif et plafond par retrait pour le second (polymorphisme). <code>Banque</code> orchestre les objets et délègue la persistance à <code>DepotSQL</code> (composition). Les erreurs métier forment une hiérarchie d'exceptions portant chacune un message compréhensible et un code HTTP.</p>
+
+<!-- =================================================================== 4. PARADIGMES -->
+<h2>4. Application des paradigmes</h2>
+<table>
+  <tr><th style="width:11%">Paradigme</th><th style="width:25%">Fonctionnalité réalisée</th><th style="width:30%">Fichier / classe / fonction</th><th>Justification</th></tr>
+  <tr><td><b>Impératif</b></td><td>Calcul du solde, validation d'un retrait, acceptation/refus, totaux par parcours, simulateur pas à pas (exemple 50 000 / 12 000 DA).</td><td><code>backend/paradigmes/imperatif.py</code> : <code>calculer_solde_imperatif()</code>, <code>verifier_retrait_imperatif()</code>, <code>traiter_retrait_imperatif()</code>, <code>calculer_totaux_imperatif()</code></td><td>Les règles de calcul sont des suites d'étapes avec conditions et boucles ; le contrôle explicite du flux les rend lisibles et vérifiables pas à pas.</td></tr>
+  <tr><td><b>Procédural</b></td><td>Fonctions métier réutilisées par les classes, l'API et les tests.</td><td><code>backend/paradigmes/procedural.py</code> : <code>calculerSolde()</code>, <code>verifierMontant()</code>, <code>effectuerDepot()</code>, <code>effectuerRetrait()</code>, <code>calculerTotalOperations()</code></td><td>Paramètres clairs et résultat exploitable (dictionnaire <code>succes / nouveau_solde / message</code>) : réutilisation, absence de duplication, tests unitaires simples.</td></tr>
+  <tr><td><b>Orienté objet</b></td><td>Modèle métier : clients, comptes, transactions, banque ; règle de retrait propre à chaque type de compte.</td><td><code>backend/poo/</code> : <code>Client</code>, <code>CompteBancaire</code> (abstraite), <code>CompteCourant</code>, <code>CompteEpargne</code>, <code>Transaction</code>, <code>Banque</code></td><td>Entités ayant un état et un comportement ; encapsulation du solde, héritage du code commun, polymorphisme de <code>regle_retrait()</code>.</td></tr>
+  <tr><td><b>Fonctionnel</b></td><td>Filtres, transformation pour l'affichage, totaux, statistiques, frais bancaires simulés, intérêts.</td><td><code>backend/paradigmes/fonctionnel.py</code> et <code>frontend/js/fonctionnel.js</code> : <code>filter()</code>, <code>map()</code>, <code>reduce()</code>, <code>composer()</code>/<code>pipe()</code>, <code>calculer_frais()</code></td><td>Les statistiques sont des transformations de collections ; des fonctions pures sans effet de bord sont prévisibles, composables et faciles à tester.</td></tr>
+  <tr><td><b>Déclaratif</b></td><td>Schéma et contraintes, requêtes d'agrégation, vues SQL ; interface HTML/CSS ; tableaux et formulaires décrits par configuration ; routes API.</td><td><code>backend/donnees/schema.sql</code> (<code>CHECK</code>, <code>VIEW</code>), <code>depot_sql.py</code> (<code>GROUP BY</code>, <code>SUM</code>), <code>frontend/index.html</code>, <code>js/composants.js</code> (<code>Tableau({colonnes})</code>, <code>Formulaire({champs})</code>)</td><td>On décrit le résultat attendu ; le SGBD et le navigateur choisissent la manière de le produire. Les contraintes <code>CHECK</code> garantissent les règles même en cas de bug applicatif.</td></tr>
+  <tr><td><b>Événementiel</b></td><td>Clic « Déposer », soumission des formulaires, messages de réussite/refus, actualisation du solde, recherche et filtres en direct, navigation.</td><td><code>frontend/js/app.js</code> (<code>addEventListener</code> : click, submit, input, change, keydown, hashchange) et <code>js/evenements.js</code> (<code>BusEvenements</code>)</td><td>Une interface Web attend les actions de l'utilisateur ; le code réagit aux événements, et le bus publication/abonnement découple les composants.</td></tr>
+</table>
+
+<!-- =================================================================== 5. RÈGLES ET TESTS -->
+<h2>5. Règles fonctionnelles, gestion des erreurs et tests</h2>
+<table>
+  <tr><th style="width:36%">Règle de l'énoncé</th><th>Mise en œuvre</th><th style="width:22%">Test(s) Pytest</th></tr>
+  <tr><td>1. Un client peut posséder plusieurs comptes</td><td>Clé étrangère <code>comptes.client_id</code>, <code>Client._comptes</code></td><td><code>test_regle1_…</code></td></tr>
+  <tr><td>2. Identifiant de compte unique</td><td><code>numero TEXT UNIQUE</code> (CC-000001, CE-000002…)</td><td><code>test_regle2_…</code></td></tr>
+  <tr><td>3. Dépôt strictement positif</td><td><code>verifierMontant()</code> + <code>CHECK (montant_centimes &gt; 0)</code></td><td><code>test_regle3_…</code>, <code>test_contrainte_check…</code></td></tr>
+  <tr><td>4. Retrait ≤ solde, sauf découvert défini</td><td><code>regle_retrait()</code> polymorphe + <code>CHECK (solde ≥ -découvert)</code></td><td><code>test_regle4_…</code>, <code>test_polymorphisme…</code></td></tr>
+  <tr><td>5. Virement entre deux comptes distincts</td><td><code>Banque.virer()</code> + <code>CHECK (compte_lie_id &lt;&gt; compte_id)</code></td><td><code>test_regle5_…</code></td></tr>
+  <tr><td>6. Virement atomique</td><td>Transaction SQL <code>BEGIN IMMEDIATE … COMMIT / ROLLBACK</code></td><td><code>test_regle6_…</code> (×2)</td></tr>
+  <tr><td>7. Opération validée enregistrée</td><td><code>Banque._enregistrer()</code> : solde + historique dans la même transaction</td><td><code>test_regle7_…</code></td></tr>
+  <tr><td>8. Précision décimale adaptée</td><td><code>Decimal</code> + centimes entiers (Python et JS)</td><td><code>test_regle8_…</code>, test JS</td></tr>
+  <tr><td>9. Messages d'erreur compréhensibles</td><td>Exceptions métier → JSON <code>{"detail": "Solde insuffisant : il manque …"}</code> affiché à l'écran</td><td><code>test_api_erreurs_…</code></td></tr>
+</table>
+<p>Les 52 tests Pytest couvrent les cinq parties (A à E), les neuf règles et l'API (parcours complet client → compte → dépôt → retrait refusé → virement) ; 8 tests JavaScript vérifient les fonctions pures de l'interface. Résultat : <span class="ok">52 passed</span> et <span class="ok">8 pass</span>. Chaque test s'exécute sur une base SQLite temporaire isolée.</p>
+
+<!-- =================================================================== 6. CAPTURES -->
+<h2>6. Captures d'écran</h2>
+<div class="captures">
+  <figure><img src="captures/09-operations.png" alt=""><figcaption class="legende">Opération : retrait refusé puis accepté, journal, simulateur</figcaption></figure>
+  <figure><img src="captures/03-fiche-client.png" alt=""><figcaption class="legende">Fiche client : comptes et dernières opérations</figcaption></figure>
+  <figure><img src="captures/05-detail-compte.png" alt=""><figcaption class="legende">Détail d'un compte épargne : évolution du solde, frais simulés</figcaption></figure>
+  <figure><img src="captures/07-statistiques.png" alt=""><figcaption class="legende">Statistiques : histogramme, anneau, tableaux SQL</figcaption></figure>
+  <figure><img src="captures/06-historique.png" alt=""><figcaption class="legende">Historique : filtres par compte, type, date ; totaux par reduce()</figcaption></figure>
+  <figure><img src="captures/04-comptes.png" alt=""><figcaption class="legende">Comptes : distinction courant / épargne, règles de retrait</figcaption></figure>
+</div>
+
+<!-- =================================================================== 7. COMPARATIF -->
+<h2>7. Analyse comparative des paradigmes</h2>
+<table>
+  <tr><th style="width:12%">Paradigme</th><th style="width:30%">Avantages</th><th style="width:30%">Limites</th><th>Constat dans BankServices</th></tr>
+  <tr><td><b>Impératif</b></td><td>Contrôle total du déroulement, proche de la machine, facile à suivre pas à pas.</td><td>Code verbeux, état mutable source d'erreurs, difficile à faire évoluer à grande échelle.</td><td>Idéal pour le cœur des règles (trace du simulateur), mais seul il deviendrait vite illisible.</td></tr>
+  <tr><td><b>Procédural</b></td><td>Découpage en fonctions réutilisables, testables, lisibles.</td><td>Données et traitements séparés : rien n'empêche de modifier un solde « à la main ».</td><td><code>effectuerRetrait()</code> est réutilisée par 2 classes, l'API et les tests.</td></tr>
+  <tr><td><b>Objet</b></td><td>Modélise le domaine, protège les invariants, extensible (nouveau type de compte sans toucher <code>Banque</code>).</td><td>Plus de structure et de code ; hiérarchies parfois rigides ; état mutable partagé.</td><td>Le plus adapté au modèle métier : comptes, clients, transactions.</td></tr>
+  <tr><td><b>Fonctionnel</b></td><td>Fonctions pures, composition, aucun effet de bord, tests triviaux, parallélisable.</td><td>Peu adapté à la persistance et aux interactions ; copies de données.</td><td>Statistiques, frais et filtres identiques côté serveur et client.</td></tr>
+  <tr><td><b>Déclaratif</b></td><td>Concis, on exprime le « quoi » ; le moteur optimise ; règles garanties par le SGBD.</td><td>Moins de contrôle sur le « comment » ; débogage plus abstrait.</td><td>Une requête <code>GROUP BY</code> remplace une boucle de 20 lignes ; mêmes totaux (testé).</td></tr>
+  <tr><td><b>Événementiel</b></td><td>Interface réactive, composants découplés, asynchronisme naturel.</td><td>Flot d'exécution non linéaire, plus difficile à tracer et à tester.</td><td>Indispensable à l'interface : tout est déclenché par une action de l'utilisateur.</td></tr>
+</table>
+
+<!-- =================================================================== 8. QUESTIONS B-F -->
+<h2>8. Réponses aux questions des parties B à F</h2>
+<div class="question"><b class="q">Partie B — Quels sont les avantages de la décomposition d'un programme en fonctions ?</b>
+Réutilisation (une règle écrite une fois : <code>effectuerRetrait()</code> sert au compte courant, au compte épargne et au simulateur) ; lisibilité (le nom exprime l'intention) ; testabilité (chaque fonction se teste isolément) ; maintenance localisée (modifier la validation d'un montant ne touche que <code>verifierMontant()</code>) ; abstraction (l'appelant ignore les détails) ; travail en équipe facilité et suppression des duplications.</div>
+<div class="question"><b class="q">Partie C — Pourquoi la programmation orientée objet est-elle adaptée à la modélisation d'un système bancaire ?</b>
+Le domaine est constitué d'entités réelles (client, compte, transaction) possédant un état et un comportement. L'<b>encapsulation</b> protège l'invariant essentiel : le solde n'est modifiable que par une opération validée. L'<b>héritage</b> factorise ce qui est commun à tous les comptes. Le <b>polymorphisme</b> permet à <code>Banque.retirer()</code> d'appeler <code>compte.retirer()</code> sans connaître le type réel : ajouter un « compte jeune » ne modifierait que sa propre classe (principe ouvert/fermé). Le code reflète enfin directement le diagramme de classes.</div>
+<div class="question"><b class="q">Partie D — Quelle différence existe-t-il entre une fonction pure et une fonction qui modifie directement l'état d'un compte ?</b>
+Une fonction pure ne dépend que de ses arguments, ne les modifie pas et n'a aucun effet de bord : <code>appliquer_frais_pur(compte, 150)</code> renvoie un <i>nouveau</i> compte et l'original reste intact. Une fonction impure (<code>appliquer_frais_impur</code>) modifie l'objet reçu : le résultat dépend de l'historique des appels (l'appeler deux fois débite deux fois), ce qui rend les bugs difficiles à reproduire. Les fonctions pures sont prévisibles, testables et réutilisables (test <code>test_pure_contre_impure</code>) ; l'état réel des comptes n'est modifié qu'à un seul endroit contrôlé (la classe <code>CompteBancaire</code>, dans une transaction).</div>
+<div class="question"><b class="q">Partie E — En quoi une requête SQL ou un composant d'interface déclaratif diffère-t-il d'une procédure impérative ?</b>
+La procédure impérative décrit <i>comment</i> obtenir le résultat : initialiser des variables, boucler, tester chaque type, accumuler (<code>calculer_totaux_imperatif()</code>). La requête SQL décrit <i>quoi</i> obtenir : <code>SELECT type, COUNT(*), SUM(montant_centimes) … GROUP BY type</code> ; le moteur choisit l'ordre, les index et l'algorithme. De même <code>Tableau({ colonnes, lignes })</code> décrit le tableau voulu sans manipuler le DOM pas à pas. Le code est plus court et moins sujet aux erreurs, au prix d'un contrôle moindre sur l'exécution. Les deux approches donnent les mêmes totaux (test <code>test_agregation_sql_coherente_avec_reduce</code>).</div>
+<div class="question"><b class="q">Partie F — Quel est le rôle des événements dans le fonctionnement d'une application Web interactive ?</b>
+Une application Web n'a pas de déroulement linéaire : elle attend et <b>réagit</b> aux actions de l'utilisateur (clic sur « Déposer », soumission, saisie, choix d'un compte) et aux événements système (réponse réseau, minuteur, navigation). Les gestionnaires d'événements relient l'interface à la logique métier ; le bus <code>BusEvenements</code> diffuse « operation:reussie » à plusieurs abonnés (notification, actualisation du solde et du journal) sans que le formulaire les connaisse. Grâce à l'asynchronisme (<code>fetch</code>), l'interface reste fluide pendant le traitement.</div>
+
+<!-- =================================================================== 9. SYNTHÈSE -->
+<h2>9. Questions de synthèse</h2>
+<div class="question"><b class="q">1. Quels paradigmes avez-vous utilisés dans votre application ?</b>Les six étudiés : impératif (règles de calcul), procédural (fonctions métier), orienté objet (modèle bancaire), fonctionnel (statistiques, frais, filtres), déclaratif (SQL, HTML/CSS, composants et formulaires configurés, routes FastAPI) et événementiel (interface JavaScript). Voir le tableau de la section 4.</div>
+<div class="question"><b class="q">2. Est-il possible d'utiliser plusieurs paradigmes dans un même langage de programmation ?</b>Oui. Python et JavaScript sont multi-paradigmes. Dans <code>compte.py</code>, une même classe (objet) appelle <code>effectuerRetrait()</code> (procédural, lui-même impératif) et <code>interets_annuels()</code> (fonctionnel). Dans <code>app.js</code>, un gestionnaire d'événement utilise <code>pipe(filter, map)</code> puis des composants déclaratifs.</div>
+<div class="question"><b class="q">3. Quelle partie se prête le mieux à la programmation orientée objet ? Pourquoi ?</b>La gestion des comptes : un compte a un état (solde, découvert, taux) et des comportements (déposer, retirer), et les deux types partagent l'essentiel tout en différant sur la règle de retrait. C'est exactement le cas d'usage de l'encapsulation, de l'héritage et du polymorphisme.</div>
+<div class="question"><b class="q">4. Quelle est la différence entre programmation procédurale et programmation orientée objet ?</b>Le procédural organise le programme autour des <b>actions</b> : les données sont passées en paramètre (<code>effectuerRetrait(solde, montant, decouvert)</code>). L'objet l'organise autour des <b>entités</b> qui regroupent données et comportements et protègent leur état (<code>compte.retirer(montant)</code> : le compte connaît son solde et sa propre règle).</div>
+<div class="question"><b class="q">5. Pourquoi la programmation événementielle est-elle importante pour les applications Web ?</b>Le navigateur fonctionne avec une boucle d'événements : c'est l'utilisateur qui décide de l'ordre des actions et les échanges réseau sont asynchrones. Sans événements, l'interface ne pourrait ni réagir aux clics et saisies, ni se mettre à jour sans bloquer.</div>
+<div class="question"><b class="q">6. Quels sont les avantages d'une interface déclarative ?</b>Lisibilité (on lit la structure voulue), moins de code de manipulation du DOM, cohérence visuelle, maintenance aisée (ajouter une colonne = une ligne de configuration), séparation entre la description et le rendu.</div>
+<div class="question"><b class="q">7. Quel paradigme facilite le plus la réutilisation du code dans votre application ?</b>Le <b>fonctionnel</b> : ses fonctions pures et composables (<code>filtrer_par_type</code>, <code>somme_montants</code>, <code>calculer_frais</code>…) sont réutilisées par les statistiques, le détail d'un compte et l'historique, et existent à l'identique côté client. Le procédural et l'héritage objet y contribuent également.</div>
+<div class="question"><b class="q">8. Pourquoi une application bancaire réelle ne peut-elle pas être développée uniquement à partir de simples fonctions de calcul ?</b>Parce qu'elle doit aussi : conserver un état durable (persistance), garantir l'atomicité et la cohérence face aux accès concurrents (transactions), modéliser des entités et leurs règles, tracer chaque opération (historique, audit), gérer les erreurs, la sécurité et l'authentification, et interagir avec des utilisateurs (événements, interface). Les fonctions de calcul n'en sont qu'une partie ; d'où la combinaison des paradigmes.</div>
+
+<!-- =================================================================== 10. CONCLUSION -->
+<h2>10. Conclusion</h2>
+<p>BankServices est une application Web fonctionnelle de simulation bancaire qui répond aux quatre modules et aux neuf règles de l'énoncé. Le projet montre qu'aucun paradigme n'est universel : l'impératif exprime précisément les règles, le procédural les rend réutilisables, l'objet structure le domaine, le fonctionnel sécurise les calculs de collections, le déclaratif confie au SGBD et au navigateur ce qu'ils savent faire, et l'événementiel rend l'interface interactive. C'est leur <b>combinaison raisonnée</b>, adaptée à chaque besoin, qui produit un logiciel lisible, testable et robuste. Pistes d'amélioration : authentification des utilisateurs, intérêts appliqués automatiquement, PostgreSQL pour un usage multi-utilisateurs.</p>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  PARTIE E — Interface déclarative : ce document DÉCRIT la structure de
+  l'application (quoi afficher), le navigateur décide comment la dessiner.
+  Le contenu de chaque page est produit par des composants déclaratifs (js/composants.js).
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BankServices — Gestion des services bancaires</title>
+  <meta name="description" content="Simulateur pédagogique de gestion bancaire illustrant plusieurs paradigmes de programmation.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M6 13 16 7l10 6v2H6zM8 16h3v7H8zm6.5 0h3v7h-3zM21 16h3v7h-3zM6 24h20v2H6z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="logo" href="#/tableau-de-bord">
+        <span class="logo-icone">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13 16 7l10 6v2H6zM8 16h3v7H8zm6.5 0h3v7h-3zM21 16h3v7h-3zM6 24h20v2H6z" fill="currentColor"/></svg>
+        </span>
+        <span>
+          <strong>BankServices</strong>
+          <small>Simulateur bancaire</small>
+        </span>
+      </a>
+
+      <nav class="menu" aria-label="Navigation principale">
+        <p class="menu-titre">Pilotage</p>
+        <a href="#/tableau-de-bord" data-route="tableau-de-bord"><span data-icone="tableau"></span>Tableau de bord</a>
+        <a href="#/statistiques" data-route="statistiques"><span data-icone="graphique"></span>Statistiques</a>
+        <p class="menu-titre">Gestion</p>
+        <a href="#/clients" data-route="clients"><span data-icone="clients"></span>Clients</a>
+        <a href="#/comptes" data-route="comptes"><span data-icone="carte"></span>Comptes bancaires</a>
+        <p class="menu-titre">Opérations</p>
+        <a href="#/operations" data-route="operations"><span data-icone="echange"></span>Nouvelle opération</a>
+        <a href="#/historique" data-route="historique"><span data-icone="historique"></span>Historique</a>
+        <p class="menu-titre">Projet</p>
+        <a href="#/paradigmes" data-route="paradigmes"><span data-icone="code"></span>Paradigmes utilisés</a>
+      </nav>
+
+      <div class="sidebar-pied">
+        <span class="pastille-fictive">Données 100 % fictives</span>
+        <small>Module Génie Logiciel — Paradigmes de programmation</small>
+      </div>
+    </aside>
+
+    <div class="principal">
+      <header class="entete">
+        <button class="bouton-menu" id="bouton-menu" aria-label="Ouvrir le menu">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div>
+          <h1 id="titre-page">Tableau de bord</h1>
+          <p id="sous-titre-page" class="sous-titre"></p>
+        </div>
+        <div class="entete-actions">
+          <span class="etat-serveur" id="etat-serveur" title="État de l'API">API</span>
+          <a class="bouton bouton-primaire" href="#/operations"><span data-icone="plus"></span>Opération</a>
+        </div>
+      </header>
+
+      <main id="contenu" class="contenu" tabindex="-1" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <div id="modale" class="modale" hidden>
+    <div class="modale-fond" data-fermer-modale></div>
+    <div class="modale-boite" role="dialog" aria-modal="true" aria-labelledby="modale-titre">
+      <header>
+        <h2 id="modale-titre"></h2>
+        <button class="bouton-icone" data-fermer-modale aria-label="Fermer">&times;</button>
+      </header>
+      <div id="modale-corps"></div>
+    </div>
+  </div>
+
+  <div id="notifications" class="notifications" aria-live="assertive"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

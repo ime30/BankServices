@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1050" width="1400" height="1050" font-family="Consolas, 'Cascadia Code', monospace">
+<defs><marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10" fill="none" stroke="#1f2937" stroke-width="1.5"/></marker></defs>
+<style>
+.nom { font: bold 15px Consolas, 'Cascadia Code', monospace; fill: #fff; }
+.stereo { font: 11.5px Consolas, 'Cascadia Code', monospace; fill: #e5e7eb; }
+.membre { font: 12.5px Consolas, 'Cascadia Code', monospace; fill: #111827; }
+.lien { font: italic 12px Consolas, 'Cascadia Code', monospace; fill: #374151; }
+.trait { stroke: #1f2937; stroke-width: 1.5; }
+.pointille { stroke: #6b7280; stroke-width: 1.4; stroke-dasharray: 6 5; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="700" y="1028" text-anchor="middle" style="font: 13px Consolas, 'Cascadia Code', monospace; fill: #6b7280">BankServices — Diagramme de classes UML (backend/poo, backend/donnees, backend/paradigmes)</text>
+<path d="M380,70 l12,-6 l12,6 l-12,6 z" fill="#1f2937"/>
+<line x1="404" y1="70" x2="440" y2="70" class="trait"/>
+<text x="410" y="60" text-anchor="middle" class="lien">1</text>
+<line x1="150" y1="332" x2="150" y2="400" class="trait" marker-end="url(#fleche)"/>
+<text x="160" y="352" text-anchor="start" class="lien">gère</text>
+<text x="160" y="392" text-anchor="start" class="lien">0..*</text>
+<polyline points="300,332 300,355 560,355 560,380" class="trait" fill="none" marker-end="url(#fleche)"/>
+<text x="430" y="349" text-anchor="middle" class="lien">gère</text>
+<text x="570" y="372" text-anchor="start" class="lien">0..*</text>
+<line x1="340" y1="500" x2="470" y2="500" class="trait"/>
+<text x="352" y="492" text-anchor="start" class="lien">1</text>
+<text x="405" y="518" text-anchor="middle" class="lien">possède</text>
+<text x="462" y="492" text-anchor="end" class="lien">0..*</text>
+<line x1="860" y1="500" x2="990" y2="500" class="trait" marker-end="url(#fleche)"/>
+<text x="872" y="492" text-anchor="start" class="lien">1</text>
+<text x="925" y="518" text-anchor="middle" class="lien">génère</text>
+<text x="982" y="492" text-anchor="end" class="lien">0..*</text>
+<line x1="1200" y1="656" x2="1200" y2="820" class="trait" marker-end="url(#fleche)"/>
+<text x="1210" y="738.0" text-anchor="start" class="lien">type</text>
+<path d="M665.0,706 l-11,18 h22 z" fill="#fff" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="665.0" y1="724" x2="665.0" y2="756" class="trait"/>
+<polyline points="525.0,820 525.0,756 870.0,756 870.0,820" class="trait" fill="none"/>
+<text x="675.0" y="748" text-anchor="start" class="lien">hérite de (polymorphisme de regle_retrait)</text>
+<polyline points="780,380 780,330 960,330 960,228" class="pointille" fill="none" marker-end="url(#fleche)"/>
+<text x="870" y="324" text-anchor="middle" class="lien">«utilise»</text>
+<polyline points="1247.5,228 1247.5,298 410,298 410,260 380,260" class="pointille" fill="none" marker-end="url(#fleche)"/>
+<text x="1100" y="292" text-anchor="middle" class="lien">«utilise» (statistiques, frais)</text>
+<polyline points="40,310 22,310 22,860 40,860" class="pointille" fill="none" marker-end="url(#fleche)"/>
+<text x="28" y="810" text-anchor="start" class="lien">«lève»</text>
+<g><rect x="40" y="40" width="340" height="292" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M40,48 a8,8 0 0 1 8,-8 h324 a8,8 0 0 1 8,8 v26 h-340 z" fill="#1d4ed8"/>
+<text x="210.0" y="62" text-anchor="middle" class="nom">Banque</text>
+<text x="50" y="92" class="membre">- nom : str</text>
+<text x="50" y="110" class="membre">- _depot : DepotSQL</text>
+<line x1="40" x2="380" y1="122" y2="122" stroke="#1d4ed8" stroke-width="1"/>
+<text x="50" y="140" class="membre">+ ajouter_client(...) : Client</text>
+<text x="50" y="158" class="membre">+ modifier_client(id, **champs)</text>
+<text x="50" y="176" class="membre">+ obtenir_client(id) : Client</text>
+<text x="50" y="194" class="membre">+ rechercher_clients(terme) : list</text>
+<text x="50" y="212" class="membre">+ creer_compte(client_id, type, ...)</text>
+<text x="50" y="230" class="membre">+ associer_compte(compte_id, client_id)</text>
+<text x="50" y="248" class="membre">+ deposer(compte_id, montant) : Transaction</text>
+<text x="50" y="266" class="membre">+ retirer(compte_id, montant) : Transaction</text>
+<text x="50" y="284" class="membre">+ virer(source, dest, montant) : tuple</text>
+<text x="50" y="302" class="membre">+ historique(filtres) : list</text>
+<text x="50" y="320" class="membre">+ statistiques(compte_id) : dict</text>
+</g>
+<g><rect x="440" y="40" width="330" height="238" rx="8" fill="#fff" stroke="#b91c1c" stroke-width="1.6"/>
+<path d="M440,48 a8,8 0 0 1 8,-8 h314 a8,8 0 0 1 8,8 v26 h-330 z" fill="#b91c1c"/>
+<text x="605.0" y="62" text-anchor="middle" class="nom">DepotSQL</text>
+<text x="450" y="92" class="membre">- _cx : sqlite3.Connection</text>
+<text x="450" y="110" class="membre">- _profondeur : int</text>
+<line x1="440" x2="770" y1="122" y2="122" stroke="#b91c1c" stroke-width="1"/>
+<text x="450" y="140" class="membre">+ transaction() «contextmanager»</text>
+<text x="450" y="158" class="membre">+ inserer_client(c) / maj_client(c)</text>
+<text x="450" y="176" class="membre">+ inserer_compte(...) / maj_solde(...)</text>
+<text x="450" y="194" class="membre">+ inserer_operation(t, ...)</text>
+<text x="450" y="212" class="membre">+ rechercher_clients(terme)</text>
+<text x="450" y="230" class="membre">+ operations(compte, type, dates)</text>
+<text x="450" y="248" class="membre">+ totaux_par_type() / stats_mensuelles()</text>
+<text x="450" y="266" class="membre">+ resume_global() / top_clients()</text>
+</g>
+<g><rect x="830" y="40" width="262" height="188" rx="8" fill="#fff" stroke="#047857" stroke-width="1.6"/>
+<path d="M830,48 a8,8 0 0 1 8,-8 h246 a8,8 0 0 1 8,8 v42 h-262 z" fill="#047857"/>
+<text x="961.0" y="59" text-anchor="middle" class="stereo">«module» Partie B</text>
+<text x="961.0" y="78" text-anchor="middle" class="nom">procedural</text>
+<text x="840" y="108" class="membre">+ verifierMontant(montant)</text>
+<text x="840" y="126" class="membre">+ calculerSolde(solde, ops)</text>
+<text x="840" y="144" class="membre">+ effectuerDepot(solde, m)</text>
+<text x="840" y="162" class="membre">+ effectuerRetrait(solde, m, dec)</text>
+<text x="840" y="180" class="membre">+ calculerTotalOperations(ops)</text>
+<text x="840" y="198" class="membre">+ enCentimes() / depuisCentimes()</text>
+<text x="840" y="216" class="membre">  ↳ s'appuie sur imperatif.py (A)</text>
+</g>
+<g><rect x="1110" y="40" width="275" height="188" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.6"/>
+<path d="M1110,48 a8,8 0 0 1 8,-8 h259 a8,8 0 0 1 8,8 v42 h-275 z" fill="#b45309"/>
+<text x="1247.5" y="59" text-anchor="middle" class="stereo">«module» Partie D</text>
+<text x="1247.5" y="78" text-anchor="middle" class="nom">fonctionnel</text>
+<text x="1120" y="108" class="membre">+ filtrer_par_type()  [filter]</text>
+<text x="1120" y="126" class="membre">+ filtrer_par_periode() [filter]</text>
+<text x="1120" y="144" class="membre">+ transformer_pour_affichage() [map]</text>
+<text x="1120" y="162" class="membre">+ somme_montants()  [reduce]</text>
+<text x="1120" y="180" class="membre">+ totaux_par_type() [reduce]</text>
+<text x="1120" y="198" class="membre">+ statistiques(ops)</text>
+<text x="1120" y="216" class="membre">+ calculer_frais(ops, type)</text>
+</g>
+<g><rect x="40" y="400" width="300" height="274" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M40,408 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v26 h-300 z" fill="#1d4ed8"/>
+<text x="190.0" y="422" text-anchor="middle" class="nom">Client</text>
+<text x="50" y="452" class="membre">- _id : int</text>
+<text x="50" y="470" class="membre">- _nom : str</text>
+<text x="50" y="488" class="membre">- _prenom : str</text>
+<text x="50" y="506" class="membre">- _email : str</text>
+<text x="50" y="524" class="membre">- _telephone : str</text>
+<text x="50" y="542" class="membre">- _adresse : str</text>
+<text x="50" y="560" class="membre">- _comptes : list[CompteBancaire]</text>
+<line x1="40" x2="340" y1="572" y2="572" stroke="#1d4ed8" stroke-width="1"/>
+<text x="50" y="590" class="membre">+ nom_complet : str «property»</text>
+<text x="50" y="608" class="membre">+ ajouter_compte(compte)</text>
+<text x="50" y="626" class="membre">+ solde_total() : Decimal</text>
+<text x="50" y="644" class="membre">+ modifier(**champs)</text>
+<text x="50" y="662" class="membre">+ to_dict() : dict</text>
+</g>
+<g><rect x="470" y="380" width="390" height="326" rx="8" fill="#fff" stroke="#6d28d9" stroke-width="1.6"/>
+<path d="M470,388 a8,8 0 0 1 8,-8 h374 a8,8 0 0 1 8,8 v42 h-390 z" fill="#6d28d9"/>
+<text x="665.0" y="399" text-anchor="middle" class="stereo">«abstract»</text>
+<text x="665.0" y="418" text-anchor="middle" class="nom" font-style="italic">CompteBancaire</text>
+<text x="480" y="448" class="membre">- _id : int</text>
+<text x="480" y="466" class="membre">- _numero : str</text>
+<text x="480" y="484" class="membre">- _client_id : int</text>
+<text x="480" y="502" class="membre">- __solde : Decimal  (privé)</text>
+<text x="480" y="520" class="membre">- _date_creation : str</text>
+<line x1="470" x2="860" y1="532" y2="532" stroke="#6d28d9" stroke-width="1"/>
+<text x="480" y="550" class="membre">+ solde : Decimal «property, lecture seule»</text>
+<text x="480" y="568" class="membre">+ deposer(montant) : Transaction</text>
+<text x="480" y="586" class="membre">+ retirer(montant) : Transaction</text>
+<text x="480" y="604" class="membre">+ crediter_virement(montant) : Transaction</text>
+<text x="480" y="622" class="membre" font-style="italic">+ regle_retrait(montant) «abstract»</text>
+<text x="480" y="640" class="membre" font-style="italic">+ montant_disponible() «abstract»</text>
+<text x="480" y="658" class="membre" font-style="italic">+ description_regles() «abstract»</text>
+<text x="480" y="676" class="membre">+ depuis_ligne(ligne) «fabrique»</text>
+<text x="480" y="694" class="membre">+ to_dict() : dict</text>
+</g>
+<g><rect x="990" y="400" width="330" height="256" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M990,408 a8,8 0 0 1 8,-8 h314 a8,8 0 0 1 8,8 v26 h-330 z" fill="#1d4ed8"/>
+<text x="1155.0" y="422" text-anchor="middle" class="nom">Transaction</text>
+<text x="1000" y="452" class="membre">- _id : int</text>
+<text x="1000" y="470" class="membre">- _compte_id : int</text>
+<text x="1000" y="488" class="membre">- _type : TypeOperation</text>
+<text x="1000" y="506" class="membre">- _montant : Decimal</text>
+<text x="1000" y="524" class="membre">- _solde_apres : Decimal</text>
+<text x="1000" y="542" class="membre">- _libelle : str</text>
+<text x="1000" y="560" class="membre">- _date : datetime</text>
+<text x="1000" y="578" class="membre">- _compte_lie_id : int</text>
+<text x="1000" y="596" class="membre">- _reference : str</text>
+<line x1="990" x2="1320" y1="608" y2="608" stroke="#1d4ed8" stroke-width="1"/>
+<text x="1000" y="626" class="membre">+ depuis_ligne(ligne) : Transaction</text>
+<text x="1000" y="644" class="membre">+ to_dict() : dict</text>
+</g>
+<g><rect x="380" y="820" width="290" height="148" rx="8" fill="#fff" stroke="#6d28d9" stroke-width="1.6"/>
+<path d="M380,828 a8,8 0 0 1 8,-8 h274 a8,8 0 0 1 8,8 v26 h-290 z" fill="#6d28d9"/>
+<text x="525.0" y="842" text-anchor="middle" class="nom">CompteCourant</text>
+<text x="390" y="872" class="membre">- _decouvert_autorise : Decimal</text>
+<line x1="380" x2="670" y1="884" y2="884" stroke="#6d28d9" stroke-width="1"/>
+<text x="390" y="902" class="membre">+ regle_retrait(m)  : solde+découvert</text>
+<text x="390" y="920" class="membre">+ montant_disponible()</text>
+<text x="390" y="938" class="membre">+ description_regles()</text>
+<text x="390" y="956" class="membre">+ to_dict()</text>
+</g>
+<g><rect x="700" y="820" width="340" height="166" rx="8" fill="#fff" stroke="#6d28d9" stroke-width="1.6"/>
+<path d="M700,828 a8,8 0 0 1 8,-8 h324 a8,8 0 0 1 8,8 v26 h-340 z" fill="#6d28d9"/>
+<text x="870.0" y="842" text-anchor="middle" class="nom">CompteEpargne</text>
+<text x="710" y="872" class="membre">- _taux_interet : Decimal</text>
+<text x="710" y="890" class="membre">- _plafond_retrait : Decimal</text>
+<line x1="700" x2="1040" y1="902" y2="902" stroke="#6d28d9" stroke-width="1"/>
+<text x="710" y="920" class="membre">+ regle_retrait(m) : plafond, sans découvert</text>
+<text x="710" y="938" class="membre">+ montant_disponible()</text>
+<text x="710" y="956" class="membre">+ calculer_interets() : Decimal</text>
+<text x="710" y="974" class="membre">+ to_dict()</text>
+</g>
+<g><rect x="1080" y="820" width="240" height="134" rx="8" fill="#fff" stroke="#475467" stroke-width="1.6"/>
+<path d="M1080,828 a8,8 0 0 1 8,-8 h224 a8,8 0 0 1 8,8 v42 h-240 z" fill="#475467"/>
+<text x="1200.0" y="839" text-anchor="middle" class="stereo">«enumeration»</text>
+<text x="1200.0" y="858" text-anchor="middle" class="nom">TypeOperation</text>
+<text x="1090" y="888" class="membre">DEPOT</text>
+<text x="1090" y="906" class="membre">RETRAIT</text>
+<text x="1090" y="924" class="membre">VIREMENT_EMIS</text>
+<text x="1090" y="942" class="membre">VIREMENT_RECU</text>
+</g>
+<g><rect x="40" y="820" width="300" height="170" rx="8" fill="#fff" stroke="#475467" stroke-width="1.6"/>
+<path d="M40,828 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v42 h-300 z" fill="#475467"/>
+<text x="190.0" y="839" text-anchor="middle" class="stereo">«exception»</text>
+<text x="190.0" y="858" text-anchor="middle" class="nom">BanqueErreur</text>
+<text x="50" y="888" class="membre">◁ DonneesInvalidesErreur</text>
+<text x="50" y="906" class="membre">◁ MontantInvalideErreur</text>
+<text x="50" y="924" class="membre">◁ SoldeInsuffisantErreur</text>
+<text x="50" y="942" class="membre">◁ VirementInvalideErreur</text>
+<text x="50" y="960" class="membre">◁ ClientIntrouvableErreur</text>
+<text x="50" y="978" class="membre">◁ CompteIntrouvableErreur</text>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Base de données générée automatiquement (python run.py la recrée)
+data/*.db
+data/*.db-journal
+
+# Divers
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/

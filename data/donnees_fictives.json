@@ -1,0 +1,30 @@
+{
+  "avertissement": "Données entièrement FICTIVES générées pour le simulateur pédagogique BankServices. Toute ressemblance avec des personnes réelles est fortuite.",
+  "clients": [
+    {"nom": "Benali", "prenom": "Amina", "email": "amina.benali@exemple.dz", "telephone": "0550 12 34 56", "adresse": "12 rue Didouche Mourad, Alger",
+     "comptes": [{"type": "COURANT", "solde_initial": "50000.00", "decouvert_autorise": "20000.00"},
+                 {"type": "EPARGNE", "solde_initial": "250000.00", "taux_interet": "3.00", "plafond_retrait": "100000.00"}]},
+    {"nom": "Haddad", "prenom": "Karim", "email": "karim.haddad@exemple.dz", "telephone": "0661 98 76 54", "adresse": "5 boulevard de l'ALN, Oran",
+     "comptes": [{"type": "COURANT", "solde_initial": "85000.00", "decouvert_autorise": "50000.00"}]},
+    {"nom": "Mansouri", "prenom": "Yasmine", "email": "yasmine.mansouri@exemple.dz", "telephone": "0770 45 67 89", "adresse": "Cité 1000 logements, Constantine",
+     "comptes": [{"type": "COURANT", "solde_initial": "32000.00", "decouvert_autorise": "0"},
+                 {"type": "EPARGNE", "solde_initial": "120000.00", "taux_interet": "2.50", "plafond_retrait": "50000.00"}]},
+    {"nom": "Belkacem", "prenom": "Sofiane", "email": "sofiane.belkacem@exemple.dz", "telephone": "0555 11 22 33", "adresse": "8 rue des Frères Bouadou, Blida",
+     "comptes": [{"type": "COURANT", "solde_initial": "140000.00", "decouvert_autorise": "30000.00"}]},
+    {"nom": "Cherif", "prenom": "Lina", "email": "lina.cherif@exemple.dz", "telephone": "0662 33 44 55", "adresse": "Résidence El Djazair, Sétif",
+     "comptes": [{"type": "EPARGNE", "solde_initial": "480000.00", "taux_interet": "3.50", "plafond_retrait": "150000.00"},
+                 {"type": "COURANT", "solde_initial": "67000.00", "decouvert_autorise": "10000.00"}]},
+    {"nom": "Saadi", "prenom": "Mehdi", "email": "mehdi.saadi@exemple.dz", "telephone": "0771 66 77 88", "adresse": "Rue de la Liberté, Tizi Ouzou",
+     "comptes": [{"type": "COURANT", "solde_initial": "21000.00", "decouvert_autorise": "15000.00"}]},
+    {"nom": "Touati", "prenom": "Nour", "email": "nour.touati@exemple.dz", "telephone": "0556 90 80 70", "adresse": "Quartier El Bahia, Annaba",
+     "comptes": [{"type": "COURANT", "solde_initial": "98000.00", "decouvert_autorise": "25000.00"},
+                 {"type": "EPARGNE", "solde_initial": "60000.00", "taux_interet": "2.00", "plafond_retrait": "40000.00"}]},
+    {"nom": "Rahmani", "prenom": "Walid", "email": "walid.rahmani@exemple.dz", "telephone": "0663 21 43 65", "adresse": "Cité universitaire, Béjaïa",
+     "comptes": [{"type": "COURANT", "solde_initial": "15000.00", "decouvert_autorise": "5000.00"}]}
+  ],
+  "libelles": {
+    "DEPOT": ["Versement salaire", "Dépôt d'espèces", "Remboursement", "Prime trimestrielle", "Vente occasionnelle"],
+    "RETRAIT": ["Retrait DAB", "Retrait guichet", "Achat courses", "Paiement loyer", "Facture électricité"],
+    "VIREMENT": ["Remboursement prêt", "Participation frais", "Cadeau familial", "Épargne mensuelle", "Paiement prestation"]
+  }
+}
